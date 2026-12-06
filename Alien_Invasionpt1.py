@@ -209,22 +209,17 @@ class AlienInvasion:
                 break
 
     def _create_fleet(self):
-        """Create the fleet of aliens."""
-        # Create an alien and keep adding aliens until there's no room left.
-        # Spacing between aliens is one alien width.
+        """Create the alien fleet in a V (wedge) formation."""
         alien = Alien(self)
         alien_width, alien_height = alien.rect.size
-
-
-        current_x, current_y = alien_width, alien_height
-        while current_y < (self.settings.screen_height - 3 * alien_height):
-            while current_x < (self.settings.screen_width - 2 * alien_width):
-                self._create_alien(current_x, current_y)
-                current_x += 2 * alien_width
-
-            # Finished a row; reset x value, and increment y value.
-            current_x = alien_width
-            current_y += 2 * alien_height
+        center_x = self.settings.screen_width // 2 - alien_width // 2
+        rows = 5
+        for row in range(rows):
+            offset = int((rows - 1 - row) * alien_width * 1.5)
+            y_position = int(alien_height + row * alien_height * 1.5)
+            self._create_alien(center_x - offset, y_position)
+            if offset > 0:
+                self._create_alien(center_x + offset, y_position)
 
     def _create_alien(self, x_position, y_position):
         """Create an alien and place it in the row"""
