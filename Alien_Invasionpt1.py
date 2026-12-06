@@ -35,7 +35,8 @@ class AlienInvasion:
 
         # Load the laser sound.
         self.laser_sound = pygame.mixer.Sound(Path(__file__).parent / 'sounds' / 'laser.ogg')
-
+        self.explosion_sound = pygame.mixer.Sound(Path(__file__).parent / 'sounds' / 'explosion.ogg')
+        
         # Load the background image.
         self.bg_image = pygame.image.load(Path(__file__).parent / 'images' / 'background.png')
 
@@ -140,7 +141,7 @@ class AlienInvasion:
             if bullet.rect.bottom <= 0:
                 self.bullets.remove(bullet)
 
-        #self._check_bullet_alien_collisions()
+        self._check_bullet_alien_collisions()
 
     def _check_bullet_alien_collisions(self):
         """Respond to bullet-alien collisions."""
@@ -149,20 +150,12 @@ class AlienInvasion:
         collisions = pygame.sprite.groupcollide(self.bullets, self.aliens, True, True)
 
         if collisions:
-            for aliens in collisions.values():
-                self.stats.score += self.settings.alien_points * len(aliens)
-            self.sb.prep_score()
-            self.sb.check_high_score()
-        
-        if not self.aliens:
-            # Destroy existing bullets and create new fleet.
-            self.bullets.empty()
-            self._create_fleet()
-            self.settings.increase_speed()
+            self.explosion_sound.play()
 
-            # Increase level.
-            self.stats.level += 1
-            self.sb.prep_level()
+        if not self.aliens:
+            # Destroy existing bullets and create a new fleet.
+            self.bullets.empty()
+            self._create_fleet()  
 
     def _update_aliens(self):
         """Check if the fleet is at an egde, then update postions."""
@@ -178,27 +171,13 @@ class AlienInvasion:
 
     def _ship_hit(self):
         """Respond to the ship being hit by an alien."""
-        if self.stats.ships_left > 0:
-            # Decrement ships_left.
-            self.stats.ships_left -= 1
-            self.sb.prep_ships()
-            
-
-            # Get rid of any remaining bullets and aliens.
-            self.bullets.empty()
-            self.aliens.empty()
-
-            # Create a new fleet and center the ship.
-            self._create_fleet()
-            self.ship.center_ship()
-
         
-
-            # Pause.
-            sleep(0.5)
-        else:
-            self.game_active = False
-            pygame.mouse.set_visible(True)
+        # Clear bullets and aliens, then rebuild the fleet and recenter the ship.
+        self.bullets.empty()
+        self.aliens.empty()
+        self._create_fleet()
+        self.ship.center_ship()
+        sleep(0.5)
 
     def _check_aliens_bottom(self):
         """Check if any aliens have reached the bottom of the screen."""
