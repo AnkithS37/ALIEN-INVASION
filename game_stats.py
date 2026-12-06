@@ -1,4 +1,10 @@
-# Author: Ankith Srivathsan
+"""
+Program Name: Galactic Defender - Track 2 (game_stats.py)
+Author: Ankith Srivathsan
+Purpose: Defines the GameStats class, which stores game statistics (kept from the starter code).
+Starter Code Links: https://github.com/ehmatthes/pcc_3e
+Date Updated: 12/06/2026
+"""
 
 class GameStats:
     """Track statistics for Alien Invasion."""

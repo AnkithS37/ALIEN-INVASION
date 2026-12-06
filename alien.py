@@ -1,4 +1,11 @@
-# Author: Ankith Srivathsan
+
+"""
+Program Name: Galactic Defender - Track 2 (alien.py)
+Author: Ankith Srivathsan
+Purpose: Defines the Alien class: a custom spinning UFO sprite that moves across the screen.
+Starter Code Links: https://github.com/ehmatthes/pcc_3e
+Date Updated: 12/06/2026
+"""
 
 from pathlib import Path
 import pygame
