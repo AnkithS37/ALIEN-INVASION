@@ -13,7 +13,7 @@ from pathlib import Path
 import pygame
 
 from bullet import Bullet
-#from alien import Alien
+from alien import Alien
 from settings import Settings
 #from game_stats import GameStats
 #from scoreboard import Scoreboard
@@ -50,7 +50,7 @@ class AlienInvasion:
         self.bullets = pygame.sprite.Group()
         self.aliens = pygame.sprite.Group()
  
-        #self._create_fleet()
+        self._create_fleet()
 
         #Start Alien Invasion in an active state.
         self.game_active = True
@@ -257,7 +257,7 @@ class AlienInvasion:
             for bullet in self.bullets.sprites():
                 bullet.draw_bullet()
             self.ship.blitme()
-            #self.aliens.draw(self.screen)
+            self.aliens.draw(self.screen)
             # Draw the score information.
             #self.sb.show_score()
             #if not self.game_active:
