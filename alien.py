@@ -16,6 +16,12 @@ class Alien(Sprite):
         # Load the alien image and set its rect attribute.
         self.image = pygame.image.load(Path(__file__).parent / 'images' / 'alien.png')
         self.image = pygame.transform.scale(self.image, (60, 60))
+        # Build two animation frames: normal and rotated 45 degrees.
+        self.frame_1 = self.image
+        rotated = pygame.transform.rotate(self.frame_1, 45)
+        self.frame_2 = pygame.Surface((60, 60), pygame.SRCALPHA)
+        self.frame_2.blit(rotated, rotated.get_rect(center=(30, 30)))
+        self.frame_counter = 0
         self.rect = self.image.get_rect()
 
         # Start each new alien near the top left of the screen.
@@ -35,3 +41,9 @@ class Alien(Sprite):
         """Move the alien right or left."""
         self.x += self.settings.alien_speed * self.settings.fleet_direction
         self.rect.x = self.x
+        # Swap between the two frames every 20 game ticks.
+        self.frame_counter += 1
+        if (self.frame_counter // 20) % 2 == 0:
+            self.image = self.frame_1
+        else:
+            self.image = self.frame_2
