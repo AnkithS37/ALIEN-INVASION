@@ -9,3 +9,6 @@ A space shooter. The ship, laser, background, and laser sound all use a space th
 
 ## Milestone 1 Demo
 Milestone_1_Demo: https://www.youtube.com/watch?v=lwoXvJdjFM0
+
+## Milestone 2 Demo
+Milestone_2_Demo: https://youtu.be/5XYlRaJAa6w 
