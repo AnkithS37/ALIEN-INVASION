@@ -14,7 +14,7 @@ A space shooter. The ship, aliens, laser, background, HUD, button, fonts, and au
 Controls: Left/Right arrows move, Space fires, Q quits. Click LAUNCH to start.
 
 ## Audio Credits
-Kenney (CC0): button click, laser, and explosion sounds.
+Kenney (CC0): button click, laser, explosion, and ship hit sounds.
 OpenGameArt (CC0): "Space Battle" by MintoDog (gameplay music) and "Pressure" (game over music).
 
 ## Milestone 1 Demo
