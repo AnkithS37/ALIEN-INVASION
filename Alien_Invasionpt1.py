@@ -27,6 +27,7 @@ class AlienInvasion:
     def __init__(self) -> None:
         """Initialize the game, and create game resources."""
         pygame.init()
+        pygame.mixer.music.set_volume(0.3)
         self.clock = pygame.time.Clock()
         self.settings = Settings()
 
@@ -37,6 +38,7 @@ class AlienInvasion:
         self.laser_sound = pygame.mixer.Sound(Path(__file__).parent / 'sounds' / 'laser.ogg')
         self.explosion_sound = pygame.mixer.Sound(Path(__file__).parent / 'sounds' / 'explosion.ogg')
         self.click_sound = pygame.mixer.Sound(Path(__file__).parent / 'sounds' / 'select.ogg')
+        self.hit_sound = pygame.mixer.Sound(Path(__file__).parent / 'sounds' / 'game_over.ogg')
         self.bg_music = Path(__file__).parent / 'sounds' / 'Background.mp3'
         self.game_over_music = Path(__file__).parent / 'sounds' / 'Pressure.ogg'
         
@@ -182,6 +184,7 @@ class AlienInvasion:
 
     def _ship_hit(self) -> None:
         """Respond to the ship being hit by an alien."""
+        self.hit_sound.play()
         if self.stats.ships_left > 0:
             # Lose one ship and update the HUD.
             self.stats.ships_left -= 1
