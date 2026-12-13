@@ -15,10 +15,10 @@ import pygame
 from bullet import Bullet
 from alien import Alien
 from settings import Settings
-#from game_stats import GameStats
-#from scoreboard import Scoreboard
+from game_stats import GameStats
+from scoreboard import Scoreboard
 from ship import Ship
-#from button import Button
+from button import Button
 
 
 class AlienInvasion:
@@ -41,8 +41,8 @@ class AlienInvasion:
         self.bg_image = pygame.image.load(Path(__file__).parent / 'images' / 'background.png')
 
         # Create an instance to store game statistics.
-        #self.stats = GameStats(self)
-        #self.sb = Scoreboard(self)
+        self.stats = GameStats(self)
+        self.sb = Scoreboard(self)
 
         # Set the background color
         self.bg_color = self.settings.bg_color
@@ -233,7 +233,7 @@ class AlienInvasion:
             self.ship.blitme()
             self.aliens.draw(self.screen)
             # Draw the score information.
-            #self.sb.show_score()
+            self.sb.show_score()
             #if not self.game_active:
                 #self.play_button.draw_button()
             pygame.display.flip()
