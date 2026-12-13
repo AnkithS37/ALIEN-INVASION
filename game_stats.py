@@ -6,9 +6,12 @@ Starter Code Links: https://github.com/ehmatthes/pcc_3e
 Date Updated: 12/13/2026
 """
 
+
 class GameStats:
     """Track statistics for Alien Invasion."""
-    
+
+
+
     def __init__(self, ai_game) -> None:
         """Initialize statistics."""
         self.settings = ai_game.settings
