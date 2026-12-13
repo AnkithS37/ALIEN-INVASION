@@ -175,13 +175,20 @@ class AlienInvasion:
 
     def _ship_hit(self):
         """Respond to the ship being hit by an alien."""
-        
-        # Clear bullets and aliens, then rebuild the fleet and recenter the ship.
-        self.bullets.empty()
-        self.aliens.empty()
-        self._create_fleet()
-        self.ship.center_ship()
-        sleep(0.5)
+        if self.stats.ships_left > 0:
+            # Lose one ship and update the HUD.
+            self.stats.ships_left -= 1
+            self.sb.prep_ships()
+            # Clear bullets and aliens, then rebuild the fleet.
+            self.bullets.empty()
+            self.aliens.empty()
+            self._create_fleet()
+            self.ship.center_ship()
+            sleep(0.5)
+        else:
+            # Out of ships: game over, bring back the cursor and Play button.
+            self.game_active = False
+            pygame.mouse.set_visible(True)
 
     def _check_aliens_bottom(self):
         """Check if any aliens have reached the bottom of the screen."""

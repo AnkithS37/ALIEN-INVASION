@@ -26,7 +26,7 @@ class Settings:
         self.bullets_allowed = 3
 
         # Alien settings
-        self.fleet_drop_speed = 10
+        self.fleet_drop_speed = 30
 
         
         self.speedup_scale = 1.1
@@ -40,7 +40,7 @@ class Settings:
         """Initialize settings that change throughout the game."""
         self.ship_speed = 4.0
         self.bullet_speed = 5.0
-        self.alien_speed = 1.0
+        self.alien_speed = 2.0
         self.alien_points = 50
 
         # fleet_direction of 1 is right; -1 is left.
