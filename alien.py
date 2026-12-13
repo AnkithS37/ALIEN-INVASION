@@ -1,17 +1,20 @@
 """
 Program Name: Galactic Defender - Track 2 (alien.py)
 Author: Ankith Srivathsan
-Purpose: Defines the Alien class: a custom spinning UFO sprite that moves across the screen.
+Purpose: Defines the Alien class: a custom spinning UFO sprite that moves erratically across the screen.
 Starter Code Links: https://github.com/ehmatthes/pcc_3e
 Date Updated: 12/13/2026
 """
 
+import random
 from pathlib import Path
 import pygame
 from pygame.sprite import Sprite
 
+
 class Alien(Sprite):
     """A class to represent a single alien in the fleet."""
+
 
     def __init__(self, ai_game) -> None:
         """Initialize the alien and set its starting postion"""
@@ -37,14 +40,25 @@ class Alien(Sprite):
         # Store the alien's exact horizontal position.
         self.x = float(self.rect.x)
 
+        # Erratic movement: a random speed multiplier that changes every so often.
+        self.speed_factor = random.uniform(0.5, 1.8)
+        self.change_timer = random.randint(20, 60)
+
     def check_edges(self) -> bool:
         """Return True if alien is at edge of screen."""
         screen_rect = self.screen.get_rect()
         return (self.rect.right >= screen_rect.right) or (self.rect.left <= 0)
 
     def update(self) -> None:
-        """Move the alien right or left."""
-        self.x += self.settings.alien_speed * self.settings.fleet_direction
+        """Move the alien right or left with a random, changing speed."""
+        # Pick a new random speed and an occasional hop every 20 to 60 ticks.
+        self.change_timer -= 1
+        if self.change_timer <= 0:
+            self.speed_factor = random.uniform(0.5, 1.8)
+            self.change_timer = random.randint(20, 60)
+            self.rect.y += random.choice([-8, 0, 8])
+
+        self.x += self.settings.alien_speed * self.speed_factor * self.settings.fleet_direction
         self.rect.x = self.x
         # Swap between the two frames every 20 game ticks.
         self.frame_counter += 1
