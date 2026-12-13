@@ -19,6 +19,8 @@ from game_stats import GameStats
 from scoreboard import Scoreboard
 from ship import Ship
 from button import Button
+from starfield import Starfield
+from planet import Planet
 
 
 class AlienInvasion:
@@ -41,9 +43,7 @@ class AlienInvasion:
         self.hit_sound = pygame.mixer.Sound(Path(__file__).parent / 'sounds' / 'game_over.ogg')
         self.bg_music = Path(__file__).parent / 'sounds' / 'Background.mp3'
         self.game_over_music = Path(__file__).parent / 'sounds' / 'Pressure.ogg'
-        
-        # Load the background image.
-        self.bg_image = pygame.image.load(Path(__file__).parent / 'images' / 'background.png')
+
 
         # Create an instance to store game statistics.
         self.stats = GameStats(self)
@@ -51,18 +51,22 @@ class AlienInvasion:
 
         # Set the background color
         self.bg_color = self.settings.bg_color
+        self.starfield = Starfield(self)
+        self.planet = Planet(self)
 
         self.ship = Ship(self)
         self.bullets = pygame.sprite.Group()
         self.aliens = pygame.sprite.Group()
- 
+
         self._create_fleet()
 
         #Start Alien Invasion in an inactive state; the LAUNCH button shows first.
         self.game_active = False
-               
+
         self.play_button = Button(self, "LAUNCH")
-        
+        self.banner_font = pygame.font.SysFont('arial', 72, bold=True)
+        self.banner_text = "GALACTIC DEFENDER"
+
     def run_game(self) -> None:
         """Start the main loop for the game."""
         while True:
@@ -72,7 +76,7 @@ class AlienInvasion:
                 self.ship.update()
                 self._update_bullets()
                 self._update_aliens()
-        
+
             self._update_screen()
             self.clock.tick(60)
 
@@ -106,11 +110,11 @@ class AlienInvasion:
             self.sb.prep_ships()
             self.game_active = True
 
-            
+
             self.bullets.empty()
             self.aliens.empty()
 
-          
+
             self._create_fleet()
             self.ship.center_ship()
             # Hide the mouse cursor.
@@ -171,7 +175,7 @@ class AlienInvasion:
             self._create_fleet()
             self.settings.increase_speed()
             self.stats.level += 1
-            self.sb.prep_level()  
+            self.sb.prep_level()
 
     def _update_aliens(self) -> None:
         """Check if the fleet is at an egde, then update postions."""
@@ -201,6 +205,7 @@ class AlienInvasion:
         else:
             # Out of ships: game over, bring back the cursor and Play button.
             self.game_active = False
+            self.banner_text = "GAME OVER"
             pygame.mouse.set_visible(True)
             pygame.mixer.music.load(self.game_over_music)
             pygame.mixer.music.play(-1)
@@ -249,11 +254,11 @@ class AlienInvasion:
 
     def _update_screen(self) -> None:
         """Update images on the screen, and flip to the new screen."""
-        # Tile the background image across the screen.
-        bg_width, bg_height = self.bg_image.get_size()
-        for x in range(0, self.settings.screen_width, bg_width):
-            for y in range(0, self.settings.screen_height, bg_height):
-                self.screen.blit(self.bg_image, (x, y))
+        # Fill the background with deep space, then draw the moving stars.
+        self.screen.fill((5, 5, 20))
+        self.planet.draw()
+        self.starfield.update()
+        self.starfield.draw()
         for bullet in self.bullets.sprites():
             bullet.draw_bullet()
         self.ship.blitme()
@@ -261,8 +266,17 @@ class AlienInvasion:
         # Draw the score information.
         self.sb.show_score()
         if not self.game_active:
+            self._draw_banner()
             self.play_button.draw_button()
         pygame.display.flip()
+
+    def _draw_banner(self) -> None:
+        """Draw the title or GAME OVER text above the LAUNCH button."""
+        banner = self.banner_font.render(self.banner_text, True, (0, 229, 255))
+        banner_rect = banner.get_rect()
+        banner_rect.centerx = self.screen.get_rect().centerx
+        banner_rect.bottom = self.play_button.rect.top - 30
+        self.screen.blit(banner, banner_rect)
 
 
 if __name__ == '__main__':
