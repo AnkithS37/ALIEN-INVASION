@@ -24,4 +24,4 @@ Milestone_1_Demo: https://www.youtube.com/watch?v=lwoXvJdjFM0
 Milestone_2_Demo: https://youtu.be/5XYlRaJAa6w
 
 ## Final Project Demo
-Final_Project_Demo: PASTE-YOUTUBE-LINK-HERE
+Final_Project_Demo: https://youtu.be/5Y6EGCrqZyg
