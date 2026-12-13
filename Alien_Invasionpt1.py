@@ -168,7 +168,10 @@ class AlienInvasion:
         if not self.aliens:
             # Destroy existing bullets and create a new fleet.
             self.bullets.empty()
-            self._create_fleet()  
+            self._create_fleet()
+            self.settings.increase_speed()
+            self.stats.level += 1
+            self.sb.prep_level()  
 
     def _update_aliens(self) -> None:
         """Check if the fleet is at an egde, then update postions."""

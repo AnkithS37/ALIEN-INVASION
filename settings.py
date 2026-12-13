@@ -29,7 +29,7 @@ class Settings:
         self.fleet_drop_speed = 30
 
         
-        self.speedup_scale = 1.1
+        self.speedup_scale = 1.4
         self.score_scale = 1.5
 
         
