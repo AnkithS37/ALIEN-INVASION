@@ -36,6 +36,9 @@ class AlienInvasion:
         # Load the laser sound.
         self.laser_sound = pygame.mixer.Sound(Path(__file__).parent / 'sounds' / 'laser.ogg')
         self.explosion_sound = pygame.mixer.Sound(Path(__file__).parent / 'sounds' / 'explosion.ogg')
+        self.click_sound = pygame.mixer.Sound(Path(__file__).parent / 'sounds' / 'select.ogg')
+        self.bg_music = Path(__file__).parent / 'sounds' / 'Background.mp3'
+        self.game_over_music = Path(__file__).parent / 'sounds' / 'Pressure.ogg'
         
         # Load the background image.
         self.bg_image = pygame.image.load(Path(__file__).parent / 'images' / 'background.png')
@@ -89,6 +92,10 @@ class AlienInvasion:
         """Start a new game when the player clicks Play."""
         button_clicked = self.play_button.rect.collidepoint(mouse_pos)
         if button_clicked and not self.game_active:
+            self.click_sound.play()
+            pygame.mixer.music.load(self.bg_music)
+            pygame.mixer.music.play(-1)
+
             # Reset the game settings.
             self.settings.initialize_dynamic_settings()
             self.stats.reset_stats()
@@ -189,6 +196,8 @@ class AlienInvasion:
             # Out of ships: game over, bring back the cursor and Play button.
             self.game_active = False
             pygame.mouse.set_visible(True)
+            pygame.mixer.music.load(self.game_over_music)
+            pygame.mixer.music.play(-1)
 
     def _check_aliens_bottom(self):
         """Check if any aliens have reached the bottom of the screen."""
