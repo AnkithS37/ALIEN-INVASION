@@ -1,9 +1,16 @@
-# Author: Ankith Srivathsan
+"""
+Program Name: Galactic Defender - Track 2 (settings.py)
+Author: Ankith Srivathsan
+Purpose: Stores the game's settings, such as screen size, ship and laser speeds, and fleet behavior.
+Starter Code Links: https://github.com/ehmatthes/pcc_3e
+Date Updated: 12/13/2026
+"""
 
 class Settings:
     """A class to store all settings for Alien Invasion."""
 
-    def __init__(self):
+
+    def __init__(self) -> None:
         """Initialize the game's settings."""
         # Screen settings
         self.screen_width = 1000
@@ -20,27 +27,27 @@ class Settings:
         self.bullets_allowed = 3
 
         # Alien settings
-        self.fleet_drop_speed = 10
+        self.fleet_drop_speed = 30
 
-        
-        self.speedup_scale = 1.1
+
+        self.speedup_scale = 1.4
         self.score_scale = 1.5
 
-        
+
 
         self.initialize_dynamic_settings()
 
-    def initialize_dynamic_settings(self):
+    def initialize_dynamic_settings(self) -> None:
         """Initialize settings that change throughout the game."""
         self.ship_speed = 4.0
         self.bullet_speed = 5.0
-        self.alien_speed = 1.0
+        self.alien_speed = 2.0
         self.alien_points = 50
 
         # fleet_direction of 1 is right; -1 is left.
         self.fleet_direction = 1
 
-    def increase_speed(self):
+    def increase_speed(self) -> None:
         """Increase speed settings."""
         self.ship_speed *= self.speedup_scale
         self.bullet_speed *= self.speedup_scale

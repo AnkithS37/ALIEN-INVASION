@@ -1,13 +1,22 @@
-# Author: Ankith Srivathsan
+"""
+Program Name: Galactic Defender - Track 2 (ship.py)
+Author: Ankith Srivathsan
+Purpose: Defines the Ship class, which draws the player's ship and handles its movement.
+Starter Code Links: https://github.com/ehmatthes/pcc_3e
+Date Updated: 12/13/2026
+"""
 
 
 import pygame
+from pathlib import Path
 from pygame.sprite import Sprite
+
 
 class Ship(Sprite):
     """A class to manage the ship."""
 
-    def __init__(self, ai_game):
+
+    def __init__(self, ai_game) -> None:
         """Initialize the ship and set its starting position."""
         super().__init__()
         self.screen = ai_game.screen
@@ -15,7 +24,7 @@ class Ship(Sprite):
         self.screen_rect = ai_game.screen.get_rect()
 
         # load the ship image and get its rect
-        self.image = pygame.image.load('images/ship.bmp')
+        self.image = pygame.image.load(Path(__file__).parent / 'images' / 'ship.png')
         self.rect = self.image.get_rect()
 
         # Start each new ship at the bottom center of screen
@@ -28,7 +37,7 @@ class Ship(Sprite):
         self.moving_right = False
         self.moving_left = False
 
-    def update(self):
+    def update(self) -> None:
         """Update the ship's position based on the movement flags."""
         if self.moving_right and self.rect.right < self.screen_rect.right:
             self.x += self.settings.ship_speed
@@ -37,11 +46,11 @@ class Ship(Sprite):
 
         self.rect.x = self.x
 
-    def blitme(self):
+    def blitme(self) -> None:
         """Draw the ship at its current location."""
         self.screen.blit(self.image, self.rect)
 
-    def center_ship(self):
+    def center_ship(self) -> None:
         """Center the ship on the screen."""
         self.rect.midbottom = self.screen_rect.midbottom
         self.x = float(self.rect.x)
